@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Línea del Tiempo de Nancy Torres Norte ✨</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f7f7f7;
+    color: #333;
+    overflow-x: hidden;
+  }
+
+  /* ===== Portada ===== */
+  .portada {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+    flex-direction: column;
+  }
+  .foto-perfil {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    margin-bottom: 20px;
+    object-fit: cover;
+  }
+  .portada h1 {
+    font-size: 2.5rem;
+    margin: 0.5rem 0;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+  }
+  .portada p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-weight: 300;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+  }
+  #verBtn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #fff;
+    color: #444;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1rem;
+  }
+  #verBtn:hover {
+    background: #ffd6f2;
+  }
+
+  /* ===== Línea del tiempo ===== */
+  .oculto { display: none; }
+
+  .timeline-container {
+    position: relative;
+    padding: 40px 40px;
+    overflow: hidden;
+    max-width: 100%;
+  }
+
+  .timeline-wrapper {
+    display: flex;
+    gap: 25px;
+    transition: transform 0.4s ease;
+    scroll-behavior: smooth;
+    overflow-x: auto;
+    padding-bottom: 20px;
+  }
+
+  .timeline-wrapper::-webkit-scrollbar {
+    height: 10px;
+  }
+  .timeline-wrapper::-webkit-scrollbar-thumb {
+    background: #ffd6f2;
+    border-radius: 10px;
+  }
+
+  .timeline-item {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    min-width: 250px;
+    max-width: 250px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+    transition: transform 0.4s, box-shadow 0.4s, max-width 0.4s, height 0.4s;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .timeline-item.expanded {
+    max-width: 400px;
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+
+  .timeline-item img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+
+  .timeline-item .emoji { font-size: 28px; display: block; margin-bottom: 5px; }
+  .timeline-item .meta h3 {
+    margin: 5px 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #444;
+  }
+  .timeline-item .meta time {
+    font-size: 0.85rem;
+    color: #777;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .timeline-item .desc {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.3;
+  }
+  .timeline-item .extra {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #666;
+    display: none;
+  }
+  .timeline-item.expanded .extra { display: block; }
+
+  /* Colores por etapa */
+  .primaria { border-top: 5px solid #ffb347; }
+  .secundaria { border-top: 5px solid #ff7eb3; }
+  .prepa { border-top: 5px solid #7afcff; }
+  .universidad { border-top: 5px solid #b5fffc; }
+  .vida-personal { border-top: 5px solid #ffd6a5; }
+  .crossfit { border-top: 5px solid #ff9d76; }
+
+  /* Animación */
+  .fade-in { animation: fadeIn 0.8s ease forwards; opacity: 0; }
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  /* Botones de navegación */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.9);
+    border: none;
+    font-size: 2rem;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 10;
+    transition: 0.2s;
+  }
+  .nav-btn:hover { background: #ffd6f2; }
+  #prevBtn { left: 5px; }
+  #nextBtn { right: 5px; }
+
+  .site-footer { text-align: center; padding: 15px; font-size: 0.9rem; background: #f3f3f3; }
+</style>
+</head>
+<body>
+
+<!-- ===== Portada ===== -->
+<section class="portada">
+  <img src="mi-foto.jpg" alt="Foto de Nancy" class="foto-perfil">
+  <h1>Hola, soy Nancy Torres Norte 🌸</h1>
+  <p>Licenciatura en Derecho ✨</p>
+  <p>Docente:Castro Diaz Ines Alejandra</p>
+
+  <button id="verBtn">Ver mi línea del tiempo</button>
+</section>
+
+<!-- ===== Línea del tiempo ===== -->
+<main id="contenido" class="oculto">
+  <header class="site-header">
+    <h2 style="text-align:center; font-size:2rem; color:#ff7eb3; margin-bottom:10px;">✨Linea del Tiempo de Momentos Positivos ✨</h2>
+    <p style="text-align:center; font-size:1.1rem; color:#555;">Cada paso, un recuerdo y una emoción 💕</p>
+  </header>
+
+  <div class="timeline-container">
+    <button class="nav-btn" id="prevBtn">❮</button>
+    <div class="timeline-wrapper">
+      
+      <!-- 2012 -->
+     <div class="timeline-item primaria">
+  <img src="fotos/torneo-durango.jpeg" alt="Torneo fútbol 2012">
+  <span class="emoji">⚽</span>
+  <div class="meta">
+    <time>2012</time>
+    <h3>Torneo de fútbol en Durango</h3>
+  </div>
+  <p class="desc">
+    Tenía apenas 10 años y para mí era como jugar en un mundial. 
+    Estaba nerviosa, emocionada y con el corazón latiendo rapidísimo.
+  </p>
+  <div class="extra">
+    Recuerdo que me sentí importante, como si todo el esfuerzo de entrenar 
+    y correr detrás del balón valiera la pena.  
+    Me gustaba ver a mis papás orgullosos en la orilla de la cancha, 
+    y a mis amigas apoyándome como si fuéramos un gran equipo. 💕  
+    <br><br>
+    Ese día descubrí que el fútbol no era solo un juego: también era alegría, amistad y sueños grandes,
+    incluso cuando era chiquita. ✨
+  </div>
+</div>
+
+     <!-- 2014 -->
+<div class="timeline-item primaria">
+  <img src="fotos/grad-pri.jpg" alt="Graduación primaria">
+  <span class="emoji">🏆</span>
+  <div class="meta">
+    <time>2014</time>
+    <h3>Graduación de primaria</h3>
+  </div>
+  <p class="desc">
+    Ese día me sentí muy feliz porque cerraba una etapa de mi vida.
+    No solo terminaba la primaria, también me entregaron un premio por aprovechamiento.
+  </p>
+  <div class="extra">
+    Recuerdo la emoción de ponerme mi uniforme por última vez, 
+    de escuchar mi nombre frente a todos y caminar al escenario con nervios y orgullo.  
+    Mis papás me aplaudían con una sonrisa enorme y mis maestros me miraban con cariño. 💖  
+    <br><br>
+    Fue un momento que me enseñó que el esfuerzo sí tiene recompensa, 
+    y que aunque era apenas una niña, podía lograr cosas grandes con dedicación. 🌟
+  </div>
+</div>
+
+
+     <!-- 2016 -->
+<div class="timeline-item secundaria">
+  <img src="fotos/torneo-sec.jpg" alt="Torneo secundaria">
+  <span class="emoji">⚽</span>
+  <div class="meta">
+    <time>2016</time>
+    <h3>Torneo de fútbol secundaria</h3>
+  </div>
+  <p class="desc">
+    Jugar fútbol con mis amigas siempre fue especial, pero en este torneo logramos algo increíble: ¡ganamos! 🏆
+  </p>
+  <div class="extra">
+    Fue un momento único porque no solo celebramos un triunfo deportivo, 
+    también descubrimos lo importante que es apoyarse unas a otras y confiar en el equipo.  
+    Recuerdo los gritos de emoción, los abrazos al final y la sensación de estar viviendo un logro juntas.  
+    <br><br>
+    Aunque éramos solo unas chicas de secundaria, ese día nos sentimos como campeonas del mundo. 🌍💪  
+    Aprendí que la verdadera victoria no es solo ganar el partido, 
+    sino los recuerdos y la amistad que se quedan para siempre. 💕
+  </div>
+</div>
+
+<!-- 2017 -->
+<div class="timeline-item secundaria">
+  <img src="fotos/grad-sec.jpg" alt="Graduación secundaria">
+  <span class="emoji">🎓</span>
+  <div class="meta">
+    <time>2017</time>
+    <h3>Graduación de secundaria</h3>
+  </div>
+  <p class="desc">
+    La graduación de secundaria fue un momento lleno de emociones encontradas: alegría, nostalgia y orgullo. 🌸
+  </p>
+  <div class="extra">
+    Ese día me di cuenta de cuánto había crecido, de las amistades que habían marcado mi vida y de los retos que había superado.  
+    Mis amigos y yo nos prometimos seguir siempre en contacto, conscientes de que los caminos podían separarnos, pero los recuerdos y la conexión permanecerían.  
+    <br><br>
+    Fue una mezcla de risas, abrazos y lágrimas, un recordatorio de que cada etapa trae aprendizajes y momentos que merecen ser atesorados. 💕  
+    Aprendí a valorar cada instante y a sentir gratitud por quienes me acompañaron hasta ese día. 🌟
+  </div>
+</div>
+<div class="timeline-item secundaria">
+  <img src="fotos/amigas.jpg" alt="Amigas">
+  <span class="emoji">👯‍♀️</span>
+  <div class="meta">
+    <time>2017</time>
+    <h3>Conocí a mis mejores amigos</h3>
+  </div>
+  <p class="desc">
+    Ese año conocí a personas que transformarían mi vida: amistades que prometían ser para siempre. 🌸
+  </p>
+  <div class="extra">
+    Cada risa, cada secreto compartido y cada aventura juntas fue construyendo un vínculo único.  
+    Con ellas aprendí la importancia de la lealtad, la confianza y el apoyo incondicional.  
+    Aunque el tiempo y la distancia puedan interponerse, sé que estas amistades seguirán siendo un refugio seguro y una fuente de alegría. 🌟  
+    Hoy seguimos creando recuerdos, demostrando que los lazos verdaderos perduran y enriquecen el alma. 💕
+  </div>
+</div>
+
+
+     <!-- 2019 -->
+<div class="timeline-item prepa">
+  <img src="fotos/obra-teatro.jpg" alt="Obra teatro">
+  <span class="emoji">🎭</span>
+  <div class="meta">
+    <time>2019</time>
+    <h3>Primera obra de teatro</h3>
+  </div>
+  <p class="desc">
+    Mi primera experiencia sobre el escenario me enseñó que cada emoción puede transformarse en arte.
+  </p>
+  <div class="extra">
+    Sentir los aplausos, compartir historias con mis compañeros y vivir cada personaje me abrió los ojos a la magia de la expresión.  
+    Aprendí que el teatro no solo es actuación, sino una manera de conectar con los demás y conmigo misma.  
+    Ese momento me hizo descubrir confianza, creatividad y la alegría de entregarme por completo a una pasión. 🌈✨
+  </div>
+</div>
+
+
+    <!-- 2020 -->
+<div class="timeline-item prepa">
+  <img src="fotos/grad-prepa.jpg" alt="Graduación prepa">
+  <span class="emoji">🎓</span>
+  <div class="meta">
+    <time>2020</time>
+    <h3>Graduación de prepa</h3>
+  </div>
+  <p class="desc">
+    El cierre de la preparatoria fue más que un simple final: fue la celebración de años de esfuerzo, aprendizaje y crecimiento.
+  </p>
+  <div class="extra">
+    Rodeada de mi familia y amigos más cercanos, comprendí lo valioso de cada experiencia vivida y de cada persona que me apoyó en el camino.  
+    Este día me recordó que cada pequeño paso cuenta y que cada desafío superado construye la base de lo que somos. 🎊✨  
+    Fue un momento de gratitud, reflexión y entusiasmo por lo que vendrá en el siguiente capítulo de mi vida.
+  </div>
+</div>
+
+
+    <div class="timeline-item universidad">
+  <img src="fotos/tec.jpg" alt="Estudios sistemas">
+  <span class="emoji">💻</span>
+  <div class="meta">
+    <time>2020</time>
+    <h3>Ingreso a Sistemas en el Tec</h3>
+  </div>
+  <p class="desc">
+    Comenzar la carrera en Sistemas marcó el inicio de una etapa llena de retos, aprendizaje profundo y descubrimiento personal.
+  </p>
+  <div class="extra">
+    Me encontré con materias desafiantes, proyectos que pusieron a prueba mi creatividad y lógica, y la emoción de crear soluciones tecnológicas.  
+    Aprendí que cada línea de código es una oportunidad para innovar y que la perseverancia y la curiosidad son mis mejores aliados. 💡✨  
+    Esta etapa me enseñó a confiar en mis habilidades y a soñar en grande dentro del mundo digital.
+  </div>
+</div>
+
+      <!-- 2021 -->
+<div class="timeline-item vida-personal">
+  <img src="fotos/novio.jpg" alt="Conocí a mi novio">
+  <span class="emoji">💖</span>
+  <div class="meta">
+    <time>2021</time>
+    <h3>Conocí a mi novio</h3>
+  </div>
+  <p class="desc">
+    Un encuentro que cambió mi perspectiva del amor y la compañía.
+  </p>
+  <div class="extra">
+    Nunca imaginé que alguien pudiera llegar a iluminar mis días de esta manera. Cada conversación, risa y pequeño momento se volvió un recuerdo valioso.  
+    Aprendí que las conexiones genuinas son mágicas y que compartir la vida con alguien que te comprende y te inspira hace que cada instante sea aún más especial. 💕✨
+  </div>
+</div>
+
+<!-- 2022 -->
+<div class="timeline-item vida-personal">
+  <img src="fotos/mudanza.jpg" alt="Me mudé">
+  <span class="emoji">🏠</span>
+  <div class="meta">
+    <time>2022</time>
+    <h3>Me mudé a vivir aparte</h3>
+  </div>
+  <p class="desc">Independencia y crecimiento.</p>
+  <div class="extra">
+    Dar este paso me enseñó a valorar mi espacio y mis decisiones.  
+    Aprendí a organizar mi vida a mi manera, a enfrentar los desafíos sola y a celebrar cada pequeño logro diario. 🌱✨  
+    Este fue un capítulo de autodescubrimiento y empoderamiento que siempre recordaré con cariño.
+  </div>
+</div>
+
+<!-- 2023 -->
+<div class="timeline-item vida-personal">
+  <img src="fotos/novia.jpg" alt="Novios">
+  <span class="emoji">💞</span>
+  <div class="meta">
+    <time>2023</time>
+    <h3>Nos hicimos novios</h3>
+  </div>
+  <p class="desc">Inicio de relación oficial.</p>
+  <div class="extra">
+    Este momento marcó el comienzo de un viaje increíble juntos. ❤️  
+    Cada día a su lado está lleno de risas, complicidad y amor profundo.  
+    Aprendo y crezco a su lado, y cada instante compartido se convierte en un recuerdo precioso que atesoro. 🌟💕  
+    Me siento afortunada de tener a alguien tan maravilloso a mi lado.
+  </div>
+</div>
+<!-- 2025 -->
+<div class="timeline-item universidad">
+  <img src="fotos/residencias.jpg" alt="Residencias profesionales">
+  <span class="emoji">📝</span>
+  <div class="meta">
+    <time>2025</time>
+    <h3>Terminé residencias y universidad</h3>
+  </div>
+  <p class="desc">Logro profesional.</p>
+  <div class="extra">
+    Culminar mis residencias y terminar la universidad me hizo sentir libre,  
+    llena de orgullo y gratitud por todo el camino recorrido. 🎓✨  
+    Cada sacrificio y cada esfuerzo valieron totalmente la pena,  
+    y ahora me siento lista para abrazar nuevas aventuras con ilusión y confianza. 🌟
+  </div>
+</div>
+
+<div class="timeline-item universidad">
+  <img src="fotos/derecho.jpg" alt="Estudios derecho">
+  <span class="emoji">⚖️</span>
+  <div class="meta">
+    <time>2025</time>
+    <h3>Ingreso a estudiar Derecho</h3>
+  </div>
+  <p class="desc">Nueva aventura académica.</p>
+  <div class="extra">
+    Comienzo esta etapa con entusiasmo y ganas de aprender cada detalle del Derecho. 📚  
+    Siento que cada paso que doy me acerca a ser la profesional que siempre soñé,  
+    y estoy lista para enfrentar los retos con pasión, curiosidad y mucha determinación. ⚡✨
+  </div>
+</div>
+
+
+   <div class="timeline-item crossfit">
+  <img src="fotos/crossfit.jpg" alt="CrossFit 2025">
+  <span class="emoji">💪</span>
+  <div class="meta">
+    <time>2025</time>
+    <h3>Retomé el CrossFit</h3>
+  </div>
+  <p class="desc">Entrenamiento con motivación.</p>
+  <div class="extra">
+    Volví con más fuerza, determinación y pasión que nunca. 🔥  
+    Cada repetición me recuerda que puedo superar mis límites y crecer día a día.  
+    Es un espacio donde mi cuerpo y mi mente se conectan, y donde celebro cada logro personal. 💥💖
+  </div>
+</div>
+
+    </div>
+    <button class="nav-btn" id="nextBtn">❯</button>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>Hecho con cariño ✨ por Nancy</p>
+</footer>
+
+<script>
+  const verBtn = document.getElementById("verBtn");
+  const contenido = document.getElementById("contenido");
+  const timeline = document.querySelector(".timeline-wrapper");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  verBtn.addEventListener("click", () => {
+    document.querySelector(".portada").style.display = "none";
+    contenido.classList.remove("oculto");
+
+    const items = contenido.querySelectorAll(".timeline-item");
+    items.forEach((item, index) => {
+      item.style.animationDelay = `${index * 0.1}s`;
+      item.classList.add("fade-in");
+
+      // Click para expandir con animación
+      item.addEventListener("click", () => {
+        items.forEach(i => i !== item && i.classList.remove("expanded"));
+        item.classList.toggle("expanded");
+      });
+    });
+  });
+
+  // Carrusel horizontal
+  nextBtn.addEventListener("click", () => { timeline.scrollBy({ left: 300, behavior: "smooth" }); });
+  prevBtn.addEventListener("click", () => { timeline.scrollBy({ left: -300, behavior: "smooth" }); });
+
+  // Drag con mouse/táctil
+  let isDown = false, startX, scrollLeft;
+  timeline.addEventListener('mousedown', e => { isDown = true; startX = e.pageX - timeline.offsetLeft; scrollLeft = timeline.scrollLeft; });
+  timeline.addEventListener('mouseleave', () => isDown = false);
+  timeline.addEventListener('mouseup', () => isDown = false);
+  timeline.addEventListener('mousemove', e => { if(!isDown) return; e.preventDefault(); timeline.scrollLeft = scrollLeft - (e.pageX - timeline.offsetLeft - startX) * 2; });
+  timeline.addEventListener('touchstart', e => { startX = e.touches[0].pageX - timeline.offsetLeft; scrollLeft = timeline.scrollLeft; });
+  timeline.addEventListener('touchmove', e => { timeline.scrollLeft = scrollLeft - (e.touches[0].pageX - timeline.offsetLeft - startX) * 2; });
+</script>
+
+</body>
+</html>
